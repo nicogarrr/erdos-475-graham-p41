@@ -485,7 +485,8 @@ static int run_sweep(int t, int argc, char **argv) {
     build_sweep_tables();
     int t_enum = complement ? (P - 1 - t) : t;
     int k = t_enum - 1, n = P - 2;
-    uint64_t total = binom(n, k);
+    /* The empty complement has one representative (rank zero, mask zero). */
+    uint64_t total = t_enum == 0 ? 1 : binom(n, k);
 
     SweepState st;
     memset(&st, 0, sizeof st);
@@ -533,12 +534,12 @@ static int run_sweep(int t, int argc, char **argv) {
     double t0 = now_sec();
     double elapsed_base = st.elapsed_sec;
     uint64_t full_mask = (P == 64) ? ~0ULL : ((1ULL << P) - 2);
-    uint64_t pos_mask = (k == 0) ? 0 : unrank_colex(st.next_rank, k, n);
+    uint64_t pos_mask = (k <= 0) ? 0 : unrank_colex(st.next_rank, k, n);
     uint64_t combos_this_run = 0, since_ckpt = 0;
     int interrupted = 0;
 
     while (st.next_rank < total) {
-        uint64_t enum_mask = (pos_mask << 2) | 0b10ULL;
+        uint64_t enum_mask = t_enum == 0 ? 0 : (pos_mask << 2) | 0b10ULL;
         if (is_canonical_fast(enum_mask)) {
             uint64_t mask = complement ? (full_mask & ~enum_mask) : enum_mask;
             int elems[64], ord[64], ne = 0;
@@ -566,7 +567,7 @@ static int run_sweep(int t, int argc, char **argv) {
                     if (st.n_hard_listed < SWEEP_MAX_LISTED)
                         st.hard_masks[st.n_hard_listed++] = mask;
                 }
-                if ((sample_every && st.orbits % sample_every == 1) &&
+                if ((sample_every && (st.orbits - 1) % sample_every == 0) &&
                     st.n_samples < SWEEP_MAX_SAMPLES) {
                     int i = st.n_samples++;
                     st.sample_masks[i] = enum_mask;
@@ -650,7 +651,12 @@ int main(int argc, char **argv) {
         }
         T_ENUM = COMPLEMENT ? (P - 1 - t) : t;
         hash_chain = 0xcbf29ce484222325ULL;
-        enumerate_rec(2, 1, 0b10ULL); /* element 1 fixed in enumerated set */
+        if (T_ENUM == 0) {
+            combos = 1;
+            handle_rep(0);
+        } else {
+            enumerate_rec(2, 1, 0b10ULL); /* element 1 fixed in nonempty set */
+        }
         double dt = now_sec() - t0;
         printf("p=%d t=%d complement=%d combos=%llu orbits=%llu failures=%llu "
                "max_greedy_restarts=%llu hash=%016llx seconds=%.3f "

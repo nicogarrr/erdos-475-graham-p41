@@ -7,6 +7,8 @@ import subprocess
 import tempfile
 import unittest
 
+from pathlib import Path
+
 from graham475 import burnside_orbits
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -15,7 +17,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 class TestSweep(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.tmp = tempfile.mkdtemp(prefix="graham475-test-")
+        tmp = tempfile.TemporaryDirectory(prefix="graham475-test-")
+        cls.addClassCleanup(tmp.cleanup)
+        cls.tmp = tmp.name
         cls.exe = os.path.join(cls.tmp, "enumerator")
         subprocess.run(
             ["gcc", "-O3", "-march=native", "-Wall", "-o", cls.exe,
@@ -32,7 +36,7 @@ class TestSweep(unittest.TestCase):
                 "--checkpoint", ckpt, "--sample-every", "1000", *extra]
         r = subprocess.run(cmd, capture_output=True, text=True)
         self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
-        return json.load(open(out)), out, ckpt
+        return json.loads(Path(out).read_text()), out, ckpt
 
     def verify(self, paths, extra=()):
         r = subprocess.run(
@@ -49,7 +53,8 @@ class TestSweep(unittest.TestCase):
                 paths, orbits, agg_sum, agg_xor = [], 0, 0, 0
                 for i in range(shards):
                     receipt, out, _ = self.sweep(
-                        p, t, complement, i, shards, f"s{p}-{t}-{shards}-{i}")
+                        p, t, complement, i, shards, f"s{p}-{t}-{shards}-{i}",
+                        extra=["--block-combos", "1000"])
                     paths.append(out)
                     orbits += receipt["orbits_found"]
                     agg_sum = (agg_sum + int(receipt["agg_sum"], 16)) % (1 << 64)
@@ -62,29 +67,50 @@ class TestSweep(unittest.TestCase):
             self.assertEqual(totals[0], totals[2], (p, t))
 
     def test_resume_matches_uninterrupted(self):
-        p, t = 23, 15
-        full, _, _ = self.sweep(p, t, True, 0, 1, "resume-full")
-        # partial run, then resume twice
-        out = os.path.join(self.tmp, "resume-part.json")
-        ckpt = os.path.join(self.tmp, "resume-part.ckpt")
-        base = [self.exe, "sweep", str(p), str(t), "--complement",
-                "--shard", "0/1", "--out", out, "--checkpoint", ckpt,
-                "--sample-every", "1000"]
-        r = subprocess.run(base + ["--limit-combos", "30000"],
-                           capture_output=True, text=True)
-        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
-        self.assertFalse(json.load(open(out))["complete"])
-        r = subprocess.run(base + ["--resume", "--limit-combos", "30000"],
-                           capture_output=True, text=True)
-        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
-        r = subprocess.run(base + ["--resume"], capture_output=True, text=True)
-        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
-        resumed = json.load(open(out))
-        for key in ("combos_done", "orbits_found", "failures_count",
-                    "agg_sum", "agg_xor", "max_greedy_restarts"):
+        p, t, block = 17, 11, 111
+        # C(15,4) = 1365, so there are several owned blocks per shard, and
+        # the final block (index 12, owned by shard 0) is partial.
+        opts = ["--block-combos", str(block), "--sample-every", "2"]
+        full, full_path, _ = self.sweep(p, t, True, 0, 3, "resume-full", opts)
+        self.assertEqual(full["expected_combos"], 4 * block + 33)
+        partial, out, ckpt = self.sweep(
+            p, t, True, 0, 3, "resume-part", opts + ["--limit-combos", str(block)])
+        self.assertFalse(partial["complete"])
+        self.assertEqual(partial["combos_done"], block)
+        self.assertIn(f"next_rank={3 * block}\n", Path(ckpt).read_text())
+        partial, _, _ = self.sweep(p, t, True, 0, 3, "resume-part",
+                                  opts + ["--resume", "--limit-combos", "17"])
+        self.assertFalse(partial["complete"])
+        self.assertEqual(partial["combos_done"], block + 17)
+        resumed, _, _ = self.sweep(p, t, True, 0, 3, "resume-part", opts + ["--resume"])
+        for key in ("complete", "combos_done", "orbits_found", "failures_count",
+                    "agg_sum", "agg_xor", "max_greedy_restarts", "samples"):
             self.assertEqual(resumed[key], full[key], key)
-        self.assertEqual(len(resumed["samples"]), len(full["samples"]))
-        self.verify([out])
+        other = [self.sweep(p, t, True, i, 3, f"resume-other-{i}", opts)[1]
+                 for i in (1, 2)]
+        self.verify([out, *other])
+        self.verify([full_path, *other])
+
+    def test_empty_complement_and_empty_shards(self):
+        paths = []
+        for i in range(3):
+            receipt, out, _ = self.sweep(11, 10, True, i, 3, f"empty-{i}",
+                                         ["--block-combos", "1", "--sample-every", "1"])
+            self.assertTrue(receipt["complete"])
+            self.assertEqual(receipt["combos_done"], int(i == 0))
+            self.assertEqual(receipt["orbits_found"], int(i == 0))
+            self.assertEqual(len(receipt["samples"]), int(i == 0))
+            paths.append(out)
+        self.assertIn("orbits=1", self.verify(paths))
+        result = subprocess.run([self.exe, "count", "11", "10", "--complement"],
+                                check=True, capture_output=True, text=True)
+        self.assertIn("combos=1 orbits=1 failures=0", result.stdout)
+
+    def test_every_witness_sampled(self):
+        receipt, _, _ = self.sweep(11, 6, True, 0, 1, "sample-every-one",
+                                   ["--sample-every", "1"])
+        self.assertGreater(receipt["orbits_found"], 1)
+        self.assertEqual(len(receipt["samples"]), receipt["orbits_found"])
 
     def test_sweep_matches_count_mode_orbits(self):
         # old lexicographic count mode vs new colex sweep: same orbit total

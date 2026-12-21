@@ -71,8 +71,9 @@ representatives) is invariant under sharding and visit order, and matched
 exactly between the two runs of every layer. A receipt/sample checker
 (`verify_shards.py`, sharing no search code with the C solver) re-checks
 from the receipts: the block partition, the orbit total against Burnside,
-failure count, the aggregate hash, and — for the sampled representatives
-only — their witnesses and canonicality from the definitions. It does not
+failure count, the reported aggregate hash, and — for the sampled
+representatives only — their witnesses, canonicality and shard membership
+from the definitions. It does not
 re-enumerate the layer, and it does not re-check canonicality of every
 representative: that is asserted by the enumerator itself, with only the
 samples re-checked outside it.
@@ -114,7 +115,7 @@ and `manifest-t23.txt` for the t = 23 layer.
 
 ```
 gcc -O3 -march=native -Wall -o enumerator enumerator.c
-python3 -m unittest test_graham475 test_sweep -v        # 9 tests
+python3 -m unittest test_graham475 test_sweep test_verify_shards test_run_scripts -v
 python3 verify_shards.py receipts/2026-12-21/t23-a/shard*.json
 python3 verify_shards.py receipts/2026-12-21/t23-b/shard*.json \
     --expect-agg-sum eebdfe38c20826c3 --expect-agg-xor 96590a7058084cc9
@@ -134,6 +135,25 @@ python3 verify_shards.py receipts/2026-12-21/t23-b/shard*.json \
   one-rep-per-orbit, greedy/DFS vs brute force (p ≤ 11), shard-count
   invariance (1/3/7 shards), checkpoint/resume equality.
 - `scripts/` — run drivers used for the night run and the t = 23 follow-up.
+
+### Optional full-witness verification
+
+By default `verify_shards.py` checks receipts and their samples. Its output
+labels the aggregates as **hashes from receipts**, because the historical
+JSON files do not contain all the witnesses. Their original source and binary
+hashes remain recorded in the historical manifests; `SHA256SUMS` describes
+the current checkout.
+
+If a complete witness dump is available for a run, add `--witness-dir DIR`.
+Supply one `DIR/shard<ID>.jsonl` per receipt, even for an empty shard (an
+empty file). Each line is an object with `enum_mask` and `ordering`, using
+the same values as a receipt sample. Records within each file must be in
+increasing colex rank. The verifier checks every record, rejects duplicates
+and missing records, verifies coverage against Burnside, and reconstructs
+both aggregates from the witnesses. The historical runs did not publish these
+dumps. The sweep executable only writes receipts with samples, not full dumps.
+For a small run whose every representative fits in the sample limit,
+`--sample-every 1` yields the records needed for a full-witness check.
 
 ## Status / next
 
