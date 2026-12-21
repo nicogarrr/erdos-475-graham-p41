@@ -1,0 +1,23 @@
+=== layer t=23 main (2 shards) 2026-12-21T07:17:30+00:00 ===
+sweep p=41 t=23 complement=1 shard=0/2 complete=1 combos=18855750000 orbits=1110083686 failures=0 hard=0 max_restarts=53 agg_sum=3a9dd337e45225e8 agg_xor=21bb60a1b1e58e16 seconds=2870.608
+sweep p=41 t=23 complement=1 shard=1/2 complete=1 combos=18855510990 orbits=1108225784 failures=0 hard=0 max_restarts=54 agg_sum=b4202b00ddb600db agg_xor=b7e26ad1e9edc2df seconds=2867.175
+OK p=41 t=23 complement=True shards=2 combos=37711260990 orbits=2218309470 (Burnside exact) failures=0 samples_checked=4438 agg_sum=eebdfe38c20826c3 agg_xor=96590a7058084cc9
+=== layer t=23 adversarial re-run (4 shards) 2026-12-21T08:05:21+00:00 ===
+=== VM restart ~08:44 UTC during t23-b wave2; resuming from checkpoints 2026-12-21T08:45:05+00:00 ===
+=== layer t=23 main (2 shards) 2026-12-21T08:45:05+00:00 ===
+shard 0/2 already complete, skipping
+shard 1/2 already complete, skipping
+sweep p=41 t=23 complement=1 shard=0/2 complete=1 combos=18855750000 orbits=1110083686 failures=0 hard=0 max_restarts=53 agg_sum=3a9dd337e45225e8 agg_xor=21bb60a1b1e58e16 seconds=2870.608
+sweep p=41 t=23 complement=1 shard=1/2 complete=1 combos=18855510990 orbits=1108225784 failures=0 hard=0 max_restarts=54 agg_sum=b4202b00ddb600db agg_xor=b7e26ad1e9edc2df seconds=2867.175
+OK p=41 t=23 complement=True shards=2 combos=37711260990 orbits=2218309470 (Burnside exact) failures=0 samples_checked=4438 agg_sum=eebdfe38c20826c3 agg_xor=96590a7058084cc9
+=== layer t=23 adversarial re-run (4 shards) 2026-12-21T08:45:06+00:00 ===
+shard 0/4 already complete, skipping
+shard 1/4 already complete, skipping
+shard 2/4 resuming from checkpoint
+shard 3/4 resuming from checkpoint
+sweep p=41 t=23 complement=1 shard=0/4 complete=1 combos=9428300000 orbits=554683317 failures=0 hard=0 max_restarts=52 agg_sum=c9a6d5f5b24df410 agg_xor=c26c4baafc3b87a4 seconds=1880.897
+sweep p=41 t=23 complement=1 shard=1/4 complete=1 combos=9427760990 orbits=555391670 failures=0 hard=0 max_restarts=53 agg_sum=44edc2ae925bac63 agg_xor=fa395c9f526aed61 seconds=1866.209
+sweep p=41 t=23 complement=1 shard=2/4 complete=1 combos=9427600000 orbits=554165843 failures=0 hard=0 max_restarts=52 agg_sum=aff575fffa9142ff agg_xor=c662c0f8263a184b seconds=1635.115
+sweep p=41 t=23 complement=1 shard=3/4 complete=1 combos=9427600000 orbits=554068640 failures=0 hard=0 max_restarts=54 agg_sum=3033ef9482cd4351 agg_xor=686eddbdd0633e47 seconds=1644.424
+OK p=41 t=23 complement=True shards=4 combos=37711260990 orbits=2218309470 (Burnside exact) failures=0 samples_checked=4439 agg_sum=eebdfe38c20826c3 agg_xor=96590a7058084cc9
+=== layer t=23 CLOSED AND ADVERSARIALLY RE-VERIFIED 2026-12-21T09:05:00+00:00 ===
