@@ -1,0 +1,14 @@
+# Latest checkpoint per started layer, 2026-12-21; Go 1.26.6, linux/amd64.
+# complete=false is not a verified layer.
+p=41 t=27 jobs=4718/4718 orbits=300830572 validated=300830572 Burnside=300830572 orbitSum=14024956d8730453 witnessSum=a3c28cfb8e89b850 backtracks=2024728077 complete=true
+p=41 t=26 jobs=4719/4719 orbits=580175184 validated=580175184 Burnside=580175184 orbitSum=b503e5bfc12e7822 witnessSum=cc431f9ce225c3ae backtracks=3080912051 complete=true
+p=41 t=25 jobs=4719/4719 orbits=1005633632 validated=1005633632 Burnside=1005633632 orbitSum=3c66615db9a0c018 witnessSum=0bc372261cf3ab61 backtracks=4225494527 complete=true
+p=41 t=24 jobs=4719/4719 orbits=1571305702 validated=1571305702 Burnside=1571305702 orbitSum=9f0bf88d859da910 witnessSum=8218303d43f7f9ac backtracks=5231898962 complete=true
+p=41 t=23 jobs=4719/4719 orbits=2218309470 validated=2218309470 Burnside=2218309470 orbitSum=d6d720a2f64b2c8c witnessSum=967ed6f572b6ff19 backtracks=5855565417 complete=true
+
+# Separate Burnside and original archive sample checks:
+t=27 burnside=300830572 samples_a=604 samples_b=604
+t=26 burnside=580175184 samples_a=1163 samples_b=1163
+t=25 burnside=1005633632 samples_a=2013 samples_b=2012
+t=24 burnside=1571305702 samples_a=3143 samples_b=3145
+t=23 burnside=2218309470 samples_a=4438 samples_b=4439
