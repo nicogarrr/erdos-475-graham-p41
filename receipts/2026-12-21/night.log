@@ -1,0 +1,49 @@
+=== layer t=27 main (4 shards) 2026-12-21T03:02:32+00:00 ===
+sweep p=41 t=27 complement=1 shard=0/4 complete=1 combos=977750000 orbits=75020096 failures=0 hard=0 max_restarts=90 agg_sum=27c132b0865abb75 agg_xor=8e0ff0dfeebc9ddf seconds=266.896
+sweep p=41 t=27 complement=1 shard=1/4 complete=1 combos=977750000 orbits=75443219 failures=0 hard=0 max_restarts=94 agg_sum=45dc6053cced22e9 agg_xor=534356833d312d79 seconds=267.603
+sweep p=41 t=27 complement=1 shard=2/4 complete=1 combos=977750000 orbits=75648427 failures=0 hard=0 max_restarts=87 agg_sum=b60c3c3a55fa6ffc agg_xor=59096d01bc61185e seconds=273.546
+sweep p=41 t=27 complement=1 shard=3/4 complete=1 combos=977547436 orbits=74718830 failures=0 hard=0 max_restarts=109 agg_sum=66cd992cd473cd87 agg_xor=ac8359128963154f seconds=269.677
+OK p=41 t=27 complement=True shards=4 combos=3910797436 orbits=300830572 (Burnside exact) failures=0 samples_checked=604 agg_sum=8a77686b7db61be1 agg_xor=28c6924fe68fbdb7
+=== layer t=27 adversarial re-run (3 shards) 2026-12-21T03:11:33+00:00 ===
+sweep p=41 t=27 complement=1 shard=0/3 complete=1 combos=1303997436 orbits=100715410 failures=0 hard=0 max_restarts=89 agg_sum=7587a68fd9f124a2 agg_xor=fda43dd70179349e seconds=368.050
+sweep p=41 t=27 complement=1 shard=1/3 complete=1 combos=1303400000 orbits=100081437 failures=0 hard=0 max_restarts=109 agg_sum=d2e0f7aa4063c6f7 agg_xor=480e0cf44b0b6e47 seconds=365.956
+sweep p=41 t=27 complement=1 shard=2/3 complete=1 combos=1303400000 orbits=100033725 failures=0 hard=0 max_restarts=90 agg_sum=420eca3163613048 agg_xor=9d6ca36cacfde76e seconds=251.818
+OK p=41 t=27 complement=True shards=3 combos=3910797436 orbits=300830572 (Burnside exact) failures=0 samples_checked=604 agg_sum=8a77686b7db61be1 agg_xor=28c6924fe68fbdb7
+=== layer t=27 CLOSED AND ADVERSARIALLY RE-VERIFIED 2026-12-21T03:21:51+00:00 ===
+=== layer t=26 main (4 shards) 2026-12-21T03:21:51+00:00 ===
+sweep p=41 t=26 complement=1 shard=0/4 complete=1 combos=2030750000 orbits=144906077 failures=0 hard=0 max_restarts=75 agg_sum=f5ed2466f64be9ca agg_xor=ad7e5ce861ff6c7c seconds=452.017
+sweep p=41 t=26 complement=1 shard=1/4 complete=1 combos=2030675444 orbits=145022552 failures=0 hard=0 max_restarts=76 agg_sum=263a5066b671f4f0 agg_xor=7a62d94b4f65c07a seconds=451.306
+sweep p=41 t=26 complement=1 shard=2/4 complete=1 combos=2030500000 orbits=145631897 failures=0 hard=0 max_restarts=78 agg_sum=e1510604e388a588 agg_xor=db1e5ebeef7fa922 seconds=451.438
+sweep p=41 t=26 complement=1 shard=3/4 complete=1 combos=2030500000 orbits=144614658 failures=0 hard=0 max_restarts=79 agg_sum=7e424cd29b857a4a agg_xor=d4c3e59080dce5fe seconds=450.080
+OK p=41 t=26 complement=True shards=4 combos=8122425444 orbits=580175184 (Burnside exact) failures=0 samples_checked=1163 agg_sum=7bbac7a52bcbfe8c agg_xor=d8c13e8d4139e0da
+=== layer t=26 adversarial re-run (3 shards) 2026-12-21T03:36:54+00:00 ===
+sweep p=41 t=26 complement=1 shard=0/3 complete=1 combos=2707600000 orbits=196101458 failures=0 hard=0 max_restarts=78 agg_sum=d938db3ca5b22344 agg_xor=c10d2f618147f5b8 seconds=611.614
+sweep p=41 t=26 complement=1 shard=1/3 complete=1 combos=2707600000 orbits=192012818 failures=0 hard=0 max_restarts=76 agg_sum=7b5bb609624ad369 agg_xor=e932aeb42beae25f seconds=598.782
+sweep p=41 t=26 complement=1 shard=2/3 complete=1 combos=2707225444 orbits=192060908 failures=0 hard=0 max_restarts=79 agg_sum=2726365f23cf07df agg_xor=f0febf58eb94f73d seconds=436.395
+OK p=41 t=26 complement=True shards=3 combos=8122425444 orbits=580175184 (Burnside exact) failures=0 samples_checked=1163 agg_sum=7bbac7a52bcbfe8c agg_xor=d8c13e8d4139e0da
+=== layer t=26 CLOSED AND ADVERSARIALLY RE-VERIFIED 2026-12-21T03:54:09+00:00 ===
+=== layer t=25 main (4 shards) 2026-12-21T03:54:09+00:00 ===
+sweep p=41 t=25 complement=1 shard=0/4 complete=1 combos=3771250000 orbits=251941304 failures=0 hard=0 max_restarts=65 agg_sum=05be1bd435c71a9a agg_xor=ed917f879bc1fc0c seconds=716.231
+sweep p=41 t=25 complement=1 shard=1/4 complete=1 combos=3771250000 orbits=251016782 failures=0 hard=0 max_restarts=68 agg_sum=f398a3b98b9fb806 agg_xor=fecfba987ae0d4f4 seconds=710.643
+sweep p=41 t=25 complement=1 shard=2/4 complete=1 combos=3771004396 orbits=251380301 failures=0 hard=0 max_restarts=81 agg_sum=9ce82ce4f6a54419 agg_xor=cb399cd4810cea2f seconds=707.982
+sweep p=41 t=25 complement=1 shard=3/4 complete=1 combos=3771000000 orbits=251295245 failures=0 hard=0 max_restarts=76 agg_sum=86250466e2372ab0 agg_xor=9e983c3d062c1fd6 seconds=707.021
+OK p=41 t=25 complement=True shards=4 combos=15084504396 orbits=1005633632 (Burnside exact) failures=0 samples_checked=2013 agg_sum=1c63f0d99a434169 agg_xor=46ff65f66601dd01
+=== layer t=25 adversarial re-run (3 shards) 2026-12-21T04:17:53+00:00 ===
+=== recovery after VM restart 2026-12-21T04:34:05+00:00: resume t25-b shard1, run shard2 ===
+sweep p=41 t=25 complement=1 shard=0/3 complete=1 combos=5028304396 orbits=334819404 failures=0 hard=0 max_restarts=65 agg_sum=ea5921f5ee91f97a agg_xor=6707c1e3a491b8d6 seconds=946.835
+sweep p=41 t=25 complement=1 shard=1/3 complete=1 combos=5028100000 orbits=335943594 failures=0 hard=0 max_restarts=81 agg_sum=eeddc9a0f6687f4b agg_xor=2ea65a71ea65e66d seconds=949.554
+sweep p=41 t=25 complement=1 shard=2/3 complete=1 combos=5028100000 orbits=334870634 failures=0 hard=0 max_restarts=76 agg_sum=432d0542b548c8a4 agg_xor=0f5efe6428f583ba seconds=690.293
+OK p=41 t=25 complement=True shards=3 combos=15084504396 orbits=1005633632 (Burnside exact) failures=0 samples_checked=2012 agg_sum=1c63f0d99a434169 agg_xor=46ff65f66601dd01
+=== layer t=25 CLOSED AND ADVERSARIALLY RE-VERIFIED 2026-12-21T04:45:35+00:00 ===
+=== layer t=24 main (2 shards) 2026-12-21T04:45:35+00:00 ===
+sweep p=41 t=24 complement=1 shard=0/2 complete=1 combos=12570500000 orbits=785427384 failures=0 hard=0 max_restarts=61 agg_sum=3324315910c079cb agg_xor=409e1f3c9dbe7df5 seconds=2044.034
+sweep p=41 t=24 complement=1 shard=1/2 complete=1 combos=12570340660 orbits=785878318 failures=0 hard=0 max_restarts=68 agg_sum=ff9f58367cf4dd9e agg_xor=bdf6e7b601e2a4de seconds=2044.599
+OK p=41 t=24 complement=True shards=2 combos=25140840660 orbits=1571305702 (Burnside exact) failures=0 samples_checked=3143 agg_sum=32c3898f8db55769 agg_xor=fd68f88a9c5cd92b
+=== layer t=24 adversarial re-run (4 shards) 2026-12-21T05:19:40+00:00 ===
+sweep p=41 t=24 complement=1 shard=0/4 complete=1 combos=6285300000 orbits=391674508 failures=0 hard=0 max_restarts=68 agg_sum=3f80d6dcad1567aa agg_xor=21285e6191b73868 seconds=1007.610
+sweep p=41 t=24 complement=1 shard=1/4 complete=1 combos=6285300000 orbits=393292361 failures=0 hard=0 max_restarts=65 agg_sum=3111fee69a2ff2f7 agg_xor=119cf418255a3f97 seconds=1009.320
+sweep p=41 t=24 complement=1 shard=2/4 complete=1 combos=6285300000 orbits=392581082 failures=0 hard=0 max_restarts=67 agg_sum=a0ec595ad791061a agg_xor=75a3a84a991db09c seconds=1007.114
+sweep p=41 t=24 complement=1 shard=3/4 complete=1 combos=6284940660 orbits=393757751 failures=0 hard=0 max_restarts=61 agg_sum=21445a716edef6ae agg_xor=b87ffab9b1ac6e48 seconds=1008.658
+OK p=41 t=24 complement=True shards=4 combos=25140840660 orbits=1571305702 (Burnside exact) failures=0 samples_checked=3145 agg_sum=32c3898f8db55769 agg_xor=fd68f88a9c5cd92b
+=== layer t=24 CLOSED AND ADVERSARIALLY RE-VERIFIED 2026-12-21T05:53:19+00:00 ===
+RECOVERY+T24 EXIT=0 2026-12-21T05:53:19+00:00

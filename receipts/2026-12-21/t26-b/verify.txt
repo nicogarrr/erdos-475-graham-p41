@@ -1,0 +1,1 @@
+OK p=41 t=26 complement=True shards=3 combos=8122425444 orbits=580175184 (Burnside exact) failures=0 samples_checked=1163 agg_sum=7bbac7a52bcbfe8c agg_xor=d8c13e8d4139e0da

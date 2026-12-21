@@ -1,0 +1,1 @@
+sweep p=41 t=27 complement=1 shard=0/4 complete=1 combos=977750000 orbits=75020096 failures=0 hard=0 max_restarts=90 agg_sum=27c132b0865abb75 agg_xor=8e0ff0dfeebc9ddf seconds=266.896

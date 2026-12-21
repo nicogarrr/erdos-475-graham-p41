@@ -1,0 +1,4 @@
+enumerator
+__pycache__/
+*.ckpt
+*.progress
