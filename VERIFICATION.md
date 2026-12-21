@@ -14,13 +14,13 @@ other layer sizes nor settles Erdős #475.
 | 26 | 580,175,184 | 580,175,184 | 580,175,184 | Complete |
 | 25 | 1,005,633,632 | 1,005,633,632 | 1,005,633,632 | Complete |
 | 24 | 1,571,305,702 | 1,571,305,702 | 1,571,305,702 | Complete |
-| 23 | 2,218,309,470 | Pending | Pending | In progress |
+| 23 | 2,218,309,470 | 2,218,309,470 | 2,218,309,470 | Complete |
 
-No orbit-count discrepancy or invalid ordering was found in a completed run.
-`independent/run-summary.txt` records the completed runs. The last line for an
-unfinished run is a checkpoint, not a layer result. The expected counts in the
-table were reproduced by the separate Python checker, including for layers
-where a Go run had not yet finished.
+All five layers completed: **5,676,254,560** canonical representatives and
+the same number of independently generated and checked orderings. No
+orbit-count discrepancy or invalid ordering was found. The completed run
+outputs are in `independent/run-summary.txt`. The expected counts were
+computed separately by the Python checker.
 
 ## Method
 
