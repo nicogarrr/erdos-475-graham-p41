@@ -77,16 +77,10 @@ re-enumerate the layer, and it does not re-check canonicality of every
 representative: that is asserted by the enumerator itself, with only the
 samples re-checked outside it.
 
-Honest limitation: there is currently **no independent verifier** of these
-layers. What exists is a re-run of the same enumerator with different
-sharding, the receipt/sample checker above, and Python re-enumeration of
-rank slices — not a second full implementation of the enumeration. The
-coverage argument rests on Burnside + the enumerator's own
-per-representative canonicality assertions + exact partition, with only
-samples, totals and hashes re-checked by `verify_shards.py`. An independent
-verifier that re-enumerates every representative from the definitions is
-under construction; it is not claimed here, and will only be claimed once
-it exists and has passed on complete layers.
+For the separate Go verification, see [VERIFICATION.md](VERIFICATION.md).
+That report identifies which layers have independently finished and which
+are still pending. The Go sweep constructs new witnesses; it does not check
+the C solver's unarchived witnesses or reproduce its witness hashes.
 
 ## Results (2026-12-21, CPU)
 
@@ -156,8 +150,7 @@ and identical aggregate hashes, and a receipt/sample checker
 (`verify_shards.py`) that shares no search code with the solver but checks
 only receipts, totals, hashes and sampled witnesses/canonicality.
 Canonicality of every representative is asserted by the enumerator itself;
-only samples are re-checked outside it. An independent verifier that
-re-enumerates every representative is under construction and is not claimed
-until it exists and passes on complete layers. Re-running the
+only samples are re-checked outside it. See [VERIFICATION.md](VERIFICATION.md) for the separate Go sweep and its
+coverage. Re-running the
 receipt/sample checker and the tests above checks the package as far as it
 goes, without trusting the author or the AI.
