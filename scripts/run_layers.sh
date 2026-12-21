@@ -4,6 +4,7 @@
 # block size) + independent verify_shards.py with agg hash comparison.
 # 2 concurrent workers, nice -n 10. Stops on any failure. Sends nothing.
 set -u
+set -o pipefail
 cd "$(dirname "$0")/.."
 RUN=runs/2026-12-21
 BIN=$RUN/enumerator

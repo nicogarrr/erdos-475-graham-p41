@@ -2,6 +2,7 @@
 # t=24 extension: main 2 shards (1 wave, 2 workers) + adversarial 4 shards
 # (2 even waves), different block sizes. Same verification discipline.
 set -u
+set -o pipefail
 cd "$(dirname "$0")/.."
 RUN=runs/2026-12-21
 BIN=$RUN/enumerator

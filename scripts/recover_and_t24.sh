@@ -1,5 +1,6 @@
 #!/bin/bash
 set -u
+set -o pipefail
 cd "$(dirname "$0")/.."
 RUN=runs/2026-12-21
 BIN=$RUN/enumerator
@@ -18,5 +19,7 @@ python3 verify_shards.py "$RUN"/t25-b/shard*.json \
   --expect-agg-sum 1c63f0d99a434169 --expect-agg-xor 46ff65f66601dd01 \
   | tee "$RUN/t25-b/verify.txt" >> "$RUN/night.log" || exit 1
 echo "=== layer t=25 CLOSED AND ADVERSARIALLY RE-VERIFIED $(date -Is) ===" >> "$RUN/night.log"
-bash runs/run_t24.sh >> "$RUN/night.log" 2>&1
-echo "RECOVERY+T24 EXIT=$? $(date -Is)" >> "$RUN/night.log"
+bash scripts/run_t24.sh >> "$RUN/night.log" 2>&1
+rc=$?
+echo "RECOVERY+T24 EXIT=$rc $(date -Is)" >> "$RUN/night.log"
+exit "$rc"
